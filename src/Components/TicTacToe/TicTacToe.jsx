@@ -69,10 +69,10 @@ import { useState, useRef } from 'react';
   const won = (winner) => {
     setLock(true);
     if(winner==='x'){
-        titleRef.current.innerHTML = `Congradulations Player 1 <img src='${cross_icon}'> <span>Won</span>`;
+        titleRef.current.innerHTML = `Congratulations Player 1 <img src='${cross_icon}'> <span>Won</span>`;
     }
     else if(winner==='o'){
-        titleRef.current.innerHTML = `Congradulations Player 2 <img src='${circle_icon}'> <span>Won</span>`;
+        titleRef.current.innerHTML = `Congratulations Player 2 <img src='${circle_icon}'> <span>Won</span>`;
     }
     // else{
     //     titleRef.current.innerHTML = `It's a <span>Draw</span>`;
@@ -92,8 +92,10 @@ import { useState, useRef } from 'react';
         data = ["", "", "", "", "", "", "", "", ""];
         titleRef.current.innerHTML = `Tic Tac Toe Game In <span> React</span>`;
         box_array.map((e)=>{
-            e.current.innerHTML = "";
-            e.current.style.pointerEvents = "auto";
+            if (e.current) {
+                e.current.innerHTML = "";
+                e.current.style.pointerEvents = "auto";
+            }
         })
     }
     return (
